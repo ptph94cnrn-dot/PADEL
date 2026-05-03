@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Globales Spieler-Ranking</h1>
+  <table>
+    <tr><th>#</th><th>Spieler</th><th>Skill</th><th>Winrate</th><th>Diff</th><th>Spiele</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td><a href="/player/{{ r.player.id }}">{{ r.player.name }}</a></td>
+      <td>{{ r.stats.skill }}</td><td>{{ r.stats.winrate }}%</td><td>{{ r.stats.diff }}</td><td>{{ r.stats.total }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

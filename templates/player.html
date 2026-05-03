@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>{{ player.name }}</h1>
+  <div class="stats-grid">
+    <div><strong>{{ stats.total }}</strong><span>Spiele</span></div>
+    <div><strong>{{ stats.wins }}</strong><span>Siege</span></div>
+    <div><strong>{{ stats.winrate }}%</strong><span>Winrate</span></div>
+    <div><strong>{{ stats.diff }}</strong><span>Differenz</span></div>
+    <div><strong>{{ stats.skill }}</strong><span>Skill Score</span></div>
+  </div>
+</div>
+<div class="card">
+  <h2>🤖 KI-Coach</h2>
+  <ul>{% for tip in tips %}<li>{{ tip }}</li>{% endfor %}</ul>
+</div>
+<div class="card">
+  <h2>Letzte Spiele</h2>
+  <table><tr><th>Datum</th><th>Ergebnis</th><th>Score</th></tr>
+  {% for h in stats.history %}<tr><td>{{ h.date }}</td><td>{{ h.result }}</td><td>{{ h.own }}:{{ h.opp }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

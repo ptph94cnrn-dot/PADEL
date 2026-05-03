@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="header-row">
+  <div><h1>{{ t.name }}</h1><p>Status: <span class="badge">{{ t.status }}</span></p></div>
+  <div><a class="btn secondary" href="{{ public_url }}">Public Link öffnen</a></div>
+</div>
+<div class="card">
+  <h2>Teilen</h2>
+  <p class="linkbox">{{ public_url }}</p>
+</div>
+<form method="post">
+  <div class="card">
+    <h2>Spielplan & Ergebnisse</h2>
+    {% set current_round = None %}
+    {% for m in t.matches %}
+      {% if current_round != m.round_no %}
+        {% set current_round = m.round_no %}
+        <h3>Runde {{ m.round_no }}</h3>
+      {% endif %}
+      <div class="match-card {{ m.phase }}">
+        <span class="court">Court {{ m.court_no }} · {{ 'Finale' if m.phase == 'final' else ('Platz 3' if m.phase == 'third' else 'Gruppe') }}</span>
+        <strong>{{ m.team1.name }}</strong>
+        <input name="score1_{{ m.id }}" type="number" min="0" value="{{ '' if m.score1 is none else m.score1 }}">
+        <span>:</span>
+        <input name="score2_{{ m.id }}" type="number" min="0" value="{{ '' if m.score2 is none else m.score2 }}">
+        <strong>{{ m.team2.name }}</strong>
+      </div>
+    {% endfor %}
+    <button class="btn" name="action" value="save">Speichern</button>
+    <button class="btn secondary" name="action" value="finish">Turnier beenden</button>
+  </div>
+</form>
+<div class="card">
+  <h2>Tabelle</h2>
+  {% include 'table_partial.html' %}
+</div>
+{% endblock %}

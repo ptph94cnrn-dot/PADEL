@@ -1,0 +1,8 @@
+<table>
+  <tr><th>#</th><th>Team</th><th>Sp</th><th>S</th><th>U</th><th>N</th><th>Games</th><th>Diff</th><th>Pkt</th></tr>
+  {% for r in table %}
+  <tr>
+    <td>{{ loop.index }}</td><td>{{ r.team.name }}</td><td>{{ r.played }}</td><td>{{ r.wins }}</td><td>{{ r.draws }}</td><td>{{ r.losses }}</td><td>{{ r.gf }}:{{ r.ga }}</td><td>{{ r.diff }}</td><td><strong>{{ r.points }}</strong></td>
+  </tr>
+  {% endfor %}
+</table>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="header-row"><h1>{{ t.name }}</h1><span class="badge">{{ t.status }}</span></div>
+<div class="card"><h2>Tabelle</h2>{% include 'table_partial.html' %}</div>
+<div class="card">
+  <h2>Spielplan</h2>
+  {% for m in t.matches %}
+    <div class="match-card {{ m.phase }}">
+      <span class="court">Runde {{ m.round_no }} · Court {{ m.court_no }} · {{ 'Finale' if m.phase == 'final' else ('Platz 3' if m.phase == 'third' else 'Gruppe') }}</span>
+      <strong>{{ m.team1.name }}</strong>
+      <span class="score">{{ '-' if m.score1 is none else m.score1 }} : {{ '-' if m.score2 is none else m.score2 }}</span>
+      <strong>{{ m.team2.name }}</strong>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
